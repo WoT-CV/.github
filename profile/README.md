@@ -21,7 +21,7 @@
 
 [WOT-CV](https://wot-cv.com) is a **World of Tanks clan recruitment tool** for commanders, officers and recruiters on the EU server. Find suitable players, compare their statistics and vehicles, coordinate invitations and follow your clan's recruitment results in one place.
 
-Build recruitment around the players your clan needs. WOT-CV combines **WN8 and WNX filters**, activity and vehicle requirements, recruitment history, a browser extension and tools for managing clan reserves. It helps your team spend less time switching between profiles and more time reviewing relevant candidates.
+Build recruitment around the players your clan needs. WOT-CV combines **WN8 and WNX filters**, activity and vehicle requirements, recruitment history, a browser extension, an in-game recruitment mod and tools for managing clan reserves. It helps your team spend less time switching between profiles and more time reviewing relevant candidates.
 
 For developers, the project also brings together Java and Spring Boot services, a React and TypeScript application, and browser-extension development. Explore our [technology and engineering approach](#en-technologies).
 
@@ -32,7 +32,7 @@ For developers, the project also brings together Java and Spring Boot services, 
 3. [Find players for your World of Tanks clan](#en-recruitment)
 4. [Recruitment history and team statistics](#en-history)
 5. [Player and clan blocklist](#en-blocklist)
-6. [Recruitment extension and invitation messages](#en-extension)
+6. [Browser extension, game mod and recruitment messages](#en-extension)
 7. [World of Tanks clan reserves](#en-clan-reserves)
 8. [Free and Premium access](#en-account-types)
 9. [How to get started](#en-start)
@@ -64,12 +64,14 @@ Whether you are expanding an active roster or looking for players with specific 
 | Find suitable recruits            | Match candidates to the clan's requirements for skill, activity, language and vehicles.        |
 | Review player statistics          | Compare overall and recent results, WN8/WNX, battle experience and available tanks.            |
 | Adjust recruitment requirements   | Estimate the candidate pool and see which filters restrict it most.                            |
-| Coordinate several recruiters     | Share recruitment history, decisions and a consistent invitation message.                      |
+| Coordinate several recruiters     | Share recruitment history, decisions and saved recruitment-message variants.                    |
 | Follow recruitment results        | Review invitations, players who joined and results by period or recruiter.                     |
 | Avoid unsuitable candidates       | Maintain a player and clan blocklist with reasons and visibility settings.                     |
 | Send invitations more efficiently | Use the paired browser extension to assist with invitations through the Wargaming clan portal. |
-| Manage clan reserves              | View inventory and active reserves, check online players and activate a selected reserve.      |
+| Contact candidates in the game    | Queue private messages for the game mod, including eligible players from inactive clans.       |
+| Manage clan reserves              | Activate reserves manually or use a weekly automation plan with Premium access.                 |
 | Organize clan access              | Assign access and responsibilities to the people working with your clan.                       |
+| Manage linked clans               | Confirm a clan link and switch between the management views available to administrators.        |
 | Explore the service               | Try the demo and choose from eleven interface languages.                                       |
 
 Some features require Premium access or the appropriate clan permissions. The application shows the options available to your clan.
@@ -107,6 +109,8 @@ The **Players to Check** view brings together the information needed to assess a
 
 Recruiters can review each player and record a decision. With the browser extension, eligible users can also process invitations through the Wargaming portal and see their outcomes in WOT-CV.
 
+When the inactive-clan filter is enabled, the candidate pool can also include active players who still belong to an inactive clan. These candidates have an in-game contact action rather than a clan invitation while they remain members of their current clan. The view shows their current clan and the actions available for each player.
+
 Player data and clan membership change over time. Use the information shown in the application to support your recruitment decisions, and distinguish an invitation from a player actually joining the clan.
 
 <a id="en-history"></a>
@@ -141,7 +145,7 @@ The automatic invitation workflow excludes blocked candidates, including those d
 
 <a id="en-extension"></a>
 
-## Recruitment extension and invitation messages
+## Browser extension, game mod and recruitment messages
 
 ### A browser companion for clan recruiters
 
@@ -151,17 +155,27 @@ Pair the extension with your WOT-CV account using the instructions on the **Exte
 
 Invitation assistance requires Premium access, a paired extension and the appropriate Wargaming account signed in through the browser. Results show whether an invitation succeeded or whether a portal restriction prevented it. The process operates within Wargaming's invitation limits.
 
-### A shared recruitment message
+### Shared recruitment-message variants
 
-Your clan can maintain one invitation message for its recruitment team. Authorized users can edit it in WOT-CV or in the extension popup.
+Your clan can maintain **up to five recruitment-message variants** for its recruitment team. Authorized users can edit the shared set in WOT-CV or in the extension popup. The service selects a saved variant when preparing a message for a player.
 
-- Write a message of up to **500 characters**, or leave it empty for an invitation without additional text.
+- Keep each final message within the **500-character limit**, including expanded parameters; the editor checks its length.
+- Insert `{nickname}`, `{clanTag}` and `{clanName}` to use the player's nickname and the current inviting clan's details.
+- Keep a single empty variant for an invitation without additional text; every message in a set of several variants must contain text.
 - Keep the clan's introduction and expectations consistent across recruiters.
 - See when another recruiter has changed the saved message.
 - Resolve conflicting edits while keeping control of your own draft.
 - Close and reopen the popup during the same browser session without losing a saved draft.
 
 A useful recruitment message introduces the clan, explains what it offers and makes the next step clear for the player. The editor helps the team reuse and maintain that message as recruitment priorities change.
+
+### A game mod for private recruitment messages
+
+The **WoT-CV Recruiter Mod** sends queued recruitment messages through the game's private chat while you are in the garage. Download it from the [Extension page](https://wot-cv.com/extension), then pair it with the same EU game account using a connection code generated in WOT-CV. Its in-game panel is in English.
+
+Before starting, save **five different valid message variants**. Add selected candidates to the message queue from **Players to Check**. With the relevant filter enabled, the queue can also include eligible active players from inactive clans. The browser extension continues to handle formal clan invitations.
+
+The mod provides **Start**, **Stop**, queue refresh and cancellation of pending messages. WOT-CV shows the message queue and attempt history; a locally submitted chat message is not confirmation that the player received it. Sending requires Premium access, the appropriate clan permissions and a valid pairing.
 
 <a id="en-clan-reserves"></a>
 
@@ -177,9 +191,11 @@ You can:
 - choose an available reserve level and confirm activation;
 - review the activation history and reported outcome.
 
+With **Premium or Tester**, you can also configure a weekly automation plan: choose days and time windows, reserve types and levels, and the minimum eligible online-player count. The panel shows the plan and its execution status alongside the activation history.
+
 Supported reserve types include **Battle Payments**, **Military Maneuvers**, **Tactical Training** and **Additional Briefing**.
 
-Reserve access requires Premium, the relevant clan permissions and a separate authorization through Wargaming. The application guides the responsible officer through that connection. The recruitment extension is not required to use the reserve panel.
+Manual reserve tools are available with **Free, Premium and Tester**, subject to the relevant clan permissions, an eligible Wargaming role and a separate authorization through Wargaming. Automation requires **Premium or Tester**. The application guides the responsible officer through that connection. The recruitment extension is not required to use the reserve panel; the demo remains read-only.
 
 <a id="en-account-types"></a>
 
@@ -193,10 +209,13 @@ You can start with the core recruitment features and choose Premium when your cl
 | Basic recruitment filters                | Available                | Available                                                           |
 | Advanced vehicle and tank-group filters  | Not included             | Available                                                           |
 | Automated invitations with the extension | Not included             | Available after pairing                                             |
-| Shared invitation-message editor         | Not included             | Available to authorized users                                       |
-| Clan reserve tools                       | Demo preview             | Available with the required permissions and Wargaming authorization |
+| Shared recruitment-message variants      | Not included             | Available to authorized users                                       |
+| In-game recruitment messages             | Not included             | Available after pairing the game mod and saving five different variants |
+| Manual clan reserve tools                | Available with permissions and Wargaming authorization | Available with the same requirements |
+| Clan reserve automation                  | Not included             | Weekly plan with the required permissions and Wargaming authorization |
 
 The application presents the available offer, purchase periods, prices and payment options. The Premium panel also includes payment history and referral features.
+**Tester accounts include Premium access** and may receive selected testing features.
 
 <a id="en-user-requirements"></a>
 
@@ -205,6 +224,10 @@ The application presents the available offer, purchase periods, prices and payme
 Clan administrators can organize access by clan role and assign individual permissions. This lets the team decide who can change filters, manage the blocklist, edit invitation messages, view statistics or work with reserves.
 
 Access to a feature depends on both the clan's plan and the user's permissions. Some actions also require an eligible role in the World of Tanks clan.
+
+### Linked clans
+
+Administrators can link clans through a confirmation-code exchange and switch the active clan from the top bar. The linked-clan view supports permitted administration, filters, blocklist management, history, statistics and reserves. **Players to Check** and pairing the browser extension or game mod remain available in the user's home clan. A clan link does not replace the selected clan's plan or the permissions required for an action.
 
 <a id="en-start"></a>
 <a id="en-authentication"></a>
@@ -217,7 +240,8 @@ Access to a feature depends on both the clan's plan and the user's permissions. 
 4. Set the clan's recruitment requirements and organize access for the team.
 5. Review candidates in **Players to Check** and record recruitment decisions.
 6. Pair the browser extension if you want to use Premium invitation assistance.
-7. If you are responsible for reserves, open the reserve panel and complete its separate Wargaming authorization.
+7. For in-game recruitment messages, download and pair the game mod and save five different message variants.
+8. If you are responsible for reserves, open the reserve panel and complete its separate Wargaming authorization.
 
 You can use the web application without installing the recruitment extension. Install it when your team wants the invitation workflow it provides.
 
@@ -259,7 +283,7 @@ Yes. WOT-CV supports WN8 and WNX as recruitment criteria, including overall and 
 
 ### Is WOT-CV free to use?
 
-A Free account provides core recruitment features with product limits. Premium adds advanced options such as vehicle-group filters, extension-assisted invitations, a shared message editor and clan reserve tools. The offer is available in the application.
+A Free account provides core recruitment features with product limits and manual reserve tools for authorized users. Premium adds advanced options such as vehicle-group filters, extension-assisted invitations, shared message variants, in-game recruitment messages and reserve automation. The offer is available in the application.
 
 ### What does the WOT-CV recruitment bot do?
 
@@ -267,11 +291,11 @@ The browser extension assists with sending clan invitations through the Wargamin
 
 ### Do all recruiters have to write their own invitation message?
 
-No. Authorized users can maintain a shared clan recruitment message. It can be edited from the web application or extension popup, with support for handling simultaneous changes.
+No. Authorized users can maintain up to five shared clan recruitment-message variants. They can be edited from the web application or extension popup, with support for handling simultaneous changes.
 
 ### Can I manage clan reserves without the extension?
 
-Yes. Reserve tools are available in the web application. They require the appropriate access and a separate Wargaming authorization, and let an authorized officer manually activate an available reserve.
+Yes. Reserve tools are available in the web application, including manual activation for authorized Free accounts. They require the appropriate permissions and a separate Wargaming authorization. Premium and Tester also provide the weekly automation plan.
 
 ### Can I try WOT-CV before registering my clan?
 
@@ -307,7 +331,7 @@ For help with the service, use the in-application chat or contact [support@wot-c
 
 WOT-CV is a full-stack product that combines web development, Java services, data processing and browser integrations. We develop the user experience alongside the business logic, integrations and automated tests that support it.
 
-### Four complementary applications
+### Applications and supporting tools
 
 | Project                                                                                 | Main technologies                                     | Engineering scope                                                                                   |
 | --------------------------------------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
@@ -315,6 +339,9 @@ WOT-CV is a full-stack product that combines web development, Java services, dat
 | [Backend — wot-cv-be](https://github.com/WoT-CV/wot-cv-be)                              | **Java 25**, **Spring Boot 4**, MongoDB               | Application APIs, business rules, access control and product integrations.                          |
 | [Data service — wot-cv-data-refresher](https://github.com/WoT-CV/wot-cv-data-refresher) | **Java 25**, **Spring Boot 4**, Spring Data MongoDB   | Game-data processing and keeping the information used by the product up to date.                    |
 | [Browser extension — wot-cv-extension](https://github.com/WoT-CV/wot-cv-extension)      | **TypeScript 6**, WebExtensions, Manifest V3, Vite 8  | Chrome and Firefox integration, browser interactions and workflows shared with the web application. |
+| [Game mod — wot-cv-in-game-extension](https://github.com/WoT-CV/wot-cv-in-game-extension) | Python 2.7 runtime, Gameface, Python 3 tools | A garage recruitment panel, private messages and device pairing with WOT-CV. |
+| [Diagnostics — wot-cv-diagnostics](https://github.com/WoT-CV/wot-cv-diagnostics) | Python, Bash, Node.js | Diagnostic tools, versioned contracts, offline checks and reviewed reports. |
+| [Analytics — rybbit-wotcv](https://github.com/WoT-CV/rybbit-wotcv) | TypeScript, Next.js, Fastify, PostgreSQL, ClickHouse, Redis | A Rybbit fork for analytics, session replay and correlating application requests with observability data. |
 
 ### How we approach development
 
@@ -358,7 +385,7 @@ Licensing and distribution terms, where applicable, are defined by the individua
 
 [WOT-CV](https://wot-cv.com) to **narzędzie do rekrutacji do klanów World of Tanks** dla dowódców, oficerów i rekruterów na serwerze EU. Pomaga znaleźć odpowiednich graczy, porównać ich statystyki i pojazdy, koordynować zaproszenia oraz śledzić wyniki rekrutacji w jednym miejscu.
 
-Dobierz rekrutację do graczy, których potrzebuje Twój klan. WOT-CV łączy **filtry WN8 i WNX**, wymagania dotyczące aktywności i czołgów, historię rekrutacji, rozszerzenie przeglądarkowe oraz obsługę rezerw klanowych. Zespół może poświęcić więcej czasu na ocenę kandydatów i mniej na przełączanie się między profilami.
+Dobierz rekrutację do graczy, których potrzebuje Twój klan. WOT-CV łączy **filtry WN8 i WNX**, wymagania dotyczące aktywności i czołgów, historię rekrutacji, rozszerzenie przeglądarkowe, mod rekrutacyjny w grze oraz obsługę rezerw klanowych. Zespół może poświęcić więcej czasu na ocenę kandydatów i mniej na przełączanie się między profilami.
 
 Od strony developerskiej projekt łączy usługi Java i Spring Boot, aplikację React i TypeScript oraz rozwój rozszerzeń przeglądarkowych. Poznaj nasze [technologie i podejście inżynierskie](#pl-technologie).
 
@@ -369,7 +396,7 @@ Od strony developerskiej projekt łączy usługi Java i Spring Boot, aplikację 
 3. [Znajdź graczy do klanu World of Tanks](#pl-rekrutacja)
 4. [Historia rekrutacji i statystyki zespołu](#pl-historia)
 5. [Lista zablokowanych graczy i klanów](#pl-lista-zablokowanych)
-6. [Wtyczka rekrutacyjna i wiadomości zaproszeń](#pl-rozszerzenie)
+6. [Wtyczka, mod w grze i wiadomości rekrutacyjne](#pl-rozszerzenie)
 7. [Rezerwy klanowe w World of Tanks](#pl-rezerwy)
 8. [Konto Free i Premium](#pl-typy-kont)
 9. [Jak zacząć](#pl-start)
@@ -401,12 +428,14 @@ Filtry można dopasować zarówno do rozbudowy aktywnego składu, jak i poszukiw
 | Znaleźć odpowiednich rekrutów      | Dopasowanie kandydatów do wymagań dotyczących umiejętności, aktywności, języka i pojazdów.      |
 | Sprawdzić statystyki graczy        | Porównanie wyników ogólnych i ostatnich, WN8/WNX, doświadczenia bitewnego i dostępnych czołgów. |
 | Dopasować wymagania rekrutacyjne   | Oszacowanie puli kandydatów i wskazanie filtrów, które najbardziej ją zawężają.                 |
-| Koordynować kilku rekruterów       | Wspólna historia, decyzje rekrutacyjne i spójna wiadomość zaproszenia.                          |
+| Koordynować kilku rekruterów       | Wspólna historia, decyzje rekrutacyjne i zapisane warianty wiadomości.                         |
 | Śledzić wyniki rekrutacji          | Podgląd zaproszeń, graczy, którzy dołączyli, oraz wyników według okresu lub rekrutera.          |
 | Pomijać nieodpowiednich kandydatów | Lista zablokowanych graczy i klanów z powodami oraz ustawieniami widoczności.                   |
 | Sprawniej wysyłać zaproszenia      | Sparowana wtyczka wspierająca wysyłanie zaproszeń przez portal klanowy Wargaming.               |
-| Obsługiwać rezerwy klanowe         | Magazyn i aktywne rezerwy, liczba graczy online oraz aktywacja wybranej rezerwy.                |
+| Kontaktować się z kandydatami w grze | Kolejka prywatnych wiadomości dla moda, także do kwalifikujących się graczy z nieaktywnych klanów. |
+| Obsługiwać rezerwy klanowe         | Ręczna aktywacja lub tygodniowy plan automatyzacji z dostępem Premium.                          |
 | Organizować dostęp do narzędzi     | Przydzielanie dostępu i odpowiedzialności osobom pracującym na rzecz klanu.                     |
+| Zarządzać powiązanymi klanami      | Potwierdzanie połączeń i przełączanie widoków zarządzania dostępnych administratorom.           |
 | Poznać serwis                      | Wersja demonstracyjna i jedenaście języków interfejsu.                                          |
 
 Część funkcji wymaga konta Premium lub odpowiednich uprawnień klanowych. Aplikacja pokazuje opcje dostępne dla Twojego klanu.
@@ -444,6 +473,8 @@ Widok **Gracze do sprawdzenia** zbiera informacje potrzebne do oceny potencjalne
 
 Rekruter może przejrzeć profil i zapisać decyzję. Dzięki wtyczce uprawnione osoby mogą także obsługiwać zaproszenia przez portal Wargaming i sprawdzać ich wyniki w WOT-CV.
 
+Po włączeniu filtra nieaktywnych klanów pula kandydatów może obejmować także aktywnych graczy, którzy nadal należą do nieaktywnego klanu. Dla tych kandydatów dostępny jest kontakt w grze zamiast zaproszenia do klanu, dopóki pozostają członkami obecnego klanu. Widok pokazuje ich bieżący klan i działania dostępne dla danego gracza.
+
 Statystyki i przynależność klanowa graczy zmieniają się wraz z ich aktywnością. Informacje widoczne w aplikacji pomagają w podjęciu decyzji; samo wysłanie zaproszenia jest osobnym zdarzeniem od dołączenia gracza do klanu.
 
 <a id="pl-historia"></a>
@@ -478,7 +509,7 @@ Automatyczne zapraszanie pomija zablokowanych kandydatów, również tych wyświ
 
 <a id="pl-rozszerzenie"></a>
 
-## Wtyczka rekrutacyjna i wiadomości zaproszeń
+## Wtyczka, mod w grze i wiadomości rekrutacyjne
 
 ### Rozszerzenie przeglądarkowe dla rekruterów
 
@@ -488,17 +519,27 @@ Sparuj rozszerzenie z kontem WOT-CV według instrukcji na stronie **Wtyczka**. P
 
 Obsługa zaproszeń wymaga Premium, sparowanej wtyczki i zalogowania w przeglądarce na właściwe konto Wargaming. Wyniki informują, czy zaproszenie zostało wysłane, czy przeszkodziło w tym ograniczenie portalu. Proces respektuje limity zaproszeń Wargaming.
 
-### Wspólna wiadomość rekrutacyjna
+### Wspólne warianty wiadomości rekrutacyjnych
 
-Klan może utrzymywać jedną wiadomość zaproszenia dla całego zespołu rekruterów. Uprawnione osoby mogą edytować ją w WOT-CV lub w popupie rozszerzenia.
+Klan może utrzymywać **do pięciu wariantów wiadomości rekrutacyjnych** dla całego zespołu. Uprawnione osoby mogą edytować wspólny zestaw w WOT-CV lub w popupie rozszerzenia. Serwis losuje zapisany wariant podczas przygotowania wiadomości dla gracza.
 
-- Przygotuj tekst do **500 znaków** albo pozostaw puste pole, aby wysłać zaproszenie bez dodatkowej wiadomości.
+- Gotowa wiadomość musi mieścić się w limicie **500 znaków**, także po rozwinięciu parametrów; edytor sprawdza jej długość.
+- Wstaw `{nickname}`, `{clanTag}` i `{clanName}`, aby użyć nicku gracza oraz bieżącego TAG-u i nazwy zapraszającego klanu.
+- Pozostaw pojedynczy pusty wariant, aby wysłać zaproszenie bez dodatkowego tekstu; w zestawie kilku wariantów każdy musi zawierać treść.
 - Zachowaj spójny opis klanu i jego oczekiwań niezależnie od osoby prowadzącej rekrutację.
 - Zobacz, kiedy inny rekruter zmienił zapisaną wiadomość.
 - Rozstrzygaj równoczesne zmiany, zachowując kontrolę nad własnym szkicem.
 - Zamknij i otwórz popup w tej samej sesji przeglądarki bez utraty zapisanego szkicu.
 
 Przydatna wiadomość rekrutacyjna przedstawia klan, opisuje jego ofertę i wskazuje graczowi kolejny krok. Edytor ułatwia zespołowi ponowne wykorzystywanie oraz aktualizowanie tego tekstu wraz ze zmianą priorytetów rekrutacji.
+
+### Mod do prywatnych wiadomości rekrutacyjnych
+
+**WoT-CV Recruiter Mod** wysyła wiadomości z kolejki przez prywatny czat gry podczas pobytu w garażu. Pobierz go ze [strony Wtyczka](https://wot-cv.com/extension), a następnie sparuj z tym samym kontem gry EU za pomocą kodu połączenia wygenerowanego w WOT-CV. Panel moda jest w języku angielskim.
+
+Przed uruchomieniem zapisz **pięć różnych, poprawnych wariantów wiadomości**. Wybranych kandydatów dodawaj do kolejki z widoku **Gracze do sprawdzenia**. Po włączeniu odpowiedniego filtra kolejka może obejmować również kwalifikujących się aktywnych graczy z nieaktywnych klanów. Formalne zaproszenia do klanu nadal obsługuje rozszerzenie przeglądarkowe.
+
+Mod udostępnia **Start**, **Stop**, odświeżanie kolejki i anulowanie oczekujących wiadomości. WOT-CV pokazuje kolejkę i historię prób; lokalne wysłanie tekstu na czacie nie potwierdza dostarczenia go graczowi. Wysyłka wymaga dostępu Premium, odpowiednich uprawnień klanowych i ważnego sparowania.
 
 <a id="pl-rezerwy"></a>
 
@@ -514,9 +555,11 @@ Możesz:
 - wybrać dostępny poziom rezerwy i potwierdzić aktywację;
 - przejrzeć historię aktywacji i zgłoszony wynik operacji.
 
+Z kontem **Premium lub Tester** możesz również skonfigurować tygodniowy plan automatyzacji: wybrać dni i okna godzinowe, typy oraz poziomy rezerw i minimalną liczbę kwalifikujących się graczy online. Panel pokazuje plan i stan jego wykonania obok historii aktywacji.
+
 Obsługiwane typy rezerw to **Zapłaty za bitwę**, **Manewry wojskowe**, **Szkolenie taktyczne** i **Dodatkowa odprawa**.
 
-Dostęp do rezerw wymaga Premium, odpowiednich uprawnień klanowych i osobnej autoryzacji przez Wargaming. Aplikacja prowadzi odpowiedzialnego oficera przez połączenie konta. Korzystanie z panelu rezerw nie wymaga wtyczki rekrutacyjnej.
+Ręczna obsługa rezerw jest dostępna dla kont **Free, Premium i Tester**, przy odpowiednich uprawnieniach klanowych, roli Wargaming i osobnej autoryzacji przez Wargaming. Automat wymaga konta **Premium lub Tester**. Aplikacja prowadzi odpowiedzialnego oficera przez połączenie konta. Korzystanie z panelu rezerw nie wymaga wtyczki rekrutacyjnej; demo pozostaje tylko do odczytu.
 
 <a id="pl-typy-kont"></a>
 
@@ -530,10 +573,13 @@ Możesz zacząć od podstawowych funkcji rekrutacji, a następnie wybrać Premiu
 | Podstawowe filtry rekrutacyjne              | Dostępne                    | Dostępne                                                    |
 | Zaawansowane filtry pojazdów i grup czołgów | Niedostępne                 | Dostępne                                                    |
 | Automatyczne zaproszenia z wtyczką          | Niedostępne                 | Dostępne po sparowaniu                                      |
-| Edytor wspólnej wiadomości zaproszenia      | Niedostępny                 | Dostępny uprawnionym użytkownikom                           |
-| Narzędzia rezerw klanowych                  | Podgląd w demo              | Dostępne z wymaganymi uprawnieniami i autoryzacją Wargaming |
+| Wspólne warianty wiadomości rekrutacyjnych | Niedostępne                 | Dostępne uprawnionym użytkownikom                           |
+| Wiadomości rekrutacyjne w grze             | Niedostępne                 | Dostępne po sparowaniu moda i zapisaniu pięciu różnych wariantów |
+| Ręczna obsługa rezerw klanowych            | Dostępna z uprawnieniami i autoryzacją Wargaming | Dostępna na tych samych zasadach |
+| Automatyzacja rezerw klanowych             | Niedostępna                 | Tygodniowy plan z wymaganymi uprawnieniami i autoryzacją Wargaming |
 
 Aplikacja przedstawia dostępną ofertę, okresy zakupu, ceny i metody płatności. Panel Premium zawiera również historię płatności oraz funkcje poleceń.
+**Konta Tester obejmują dostęp Premium** i mogą otrzymywać wybrane funkcje testerskie.
 
 <a id="pl-wymagania"></a>
 
@@ -542,6 +588,10 @@ Aplikacja przedstawia dostępną ofertę, okresy zakupu, ceny i metody płatnoś
 Administratorzy klanu mogą organizować dostęp według ról klanowych i przydzielać indywidualne uprawnienia. Zespół może ustalić, kto zmienia filtry, prowadzi listę zablokowanych, edytuje wiadomości, przegląda statystyki lub obsługuje rezerwy.
 
 Dostępność funkcji zależy od planu klanu i uprawnień użytkownika. Wybrane działania wymagają również odpowiedniej roli w klanie World of Tanks.
+
+### Powiązane klany
+
+Administratorzy mogą połączyć klany przez wymianę kodów potwierdzających i przełączać aktywny klan na górnym pasku. Widok powiązanego klanu udostępnia dozwolone operacje administracji, filtrów, listy zablokowanych, historii, statystyk i rezerw. **Gracze do sprawdzenia** oraz parowanie rozszerzenia i moda pozostają dostępne w macierzystym klanie użytkownika. Połączenie klanów nie zastępuje planu wybranego klanu ani uprawnień wymaganych do danej czynności.
 
 <a id="pl-start"></a>
 <a id="pl-logowanie"></a>
@@ -554,7 +604,8 @@ Dostępność funkcji zależy od planu klanu i uprawnień użytkownika. Wybrane 
 4. Ustaw wymagania rekrutacyjne i zorganizuj dostęp dla zespołu.
 5. Oceniaj kandydatów w widoku **Gracze do sprawdzenia** i zapisuj decyzje rekrutacyjne.
 6. Sparuj wtyczkę, jeśli chcesz korzystać z obsługi zaproszeń dostępnej w Premium.
-7. Jeśli odpowiadasz za rezerwy, otwórz ich panel i wykonaj osobną autoryzację Wargaming.
+7. Jeśli chcesz wysyłać wiadomości rekrutacyjne w grze, pobierz i sparuj mod oraz zapisz pięć różnych wariantów wiadomości.
+8. Jeśli odpowiadasz za rezerwy, otwórz ich panel i wykonaj osobną autoryzację Wargaming.
 
 Z aplikacji webowej można korzystać bez instalowania wtyczki rekrutacyjnej. Zainstaluj ją, gdy zespół chce korzystać z udostępnianej przez nią obsługi zaproszeń.
 
@@ -596,7 +647,7 @@ Tak. WOT-CV obsługuje kryteria WN8 i WNX, obejmujące wyniki ogólne oraz ostat
 
 ### Czy WOT-CV jest darmowe?
 
-Konto Free udostępnia podstawowe funkcje rekrutacji z limitami produktu. Premium dodaje zaawansowane opcje, takie jak filtry grup pojazdów, zaproszenia ze wsparciem wtyczki, wspólny edytor wiadomości i narzędzia rezerw klanowych. Oferta jest dostępna w aplikacji.
+Konto Free udostępnia podstawowe funkcje rekrutacji z limitami produktu oraz ręczną obsługę rezerw dla uprawnionych osób. Premium dodaje zaawansowane opcje, takie jak filtry grup pojazdów, zaproszenia ze wsparciem wtyczki, wspólne warianty wiadomości, wiadomości rekrutacyjne w grze i automatyzację rezerw. Oferta jest dostępna w aplikacji.
 
 ### Co robi bot rekrutacyjny WOT-CV?
 
@@ -604,11 +655,11 @@ Rozszerzenie przeglądarkowe pomaga wysyłać zaproszenia do klanu przez portal 
 
 ### Czy każdy rekruter musi pisać własną wiadomość zaproszenia?
 
-Nie. Uprawnione osoby mogą utrzymywać wspólną wiadomość rekrutacyjną klanu. Tekst można edytować w aplikacji lub popupie wtyczki, z obsługą równoczesnych zmian.
+Nie. Uprawnione osoby mogą utrzymywać do pięciu wspólnych wariantów wiadomości rekrutacyjnych klanu. Teksty można edytować w aplikacji lub popupie wtyczki, z obsługą równoczesnych zmian.
 
 ### Czy można obsługiwać rezerwy klanowe bez wtyczki?
 
-Tak. Narzędzia rezerw są dostępne w aplikacji webowej. Wymagają odpowiedniego dostępu i osobnej autoryzacji Wargaming, a uprawniony oficer może ręcznie aktywować dostępną rezerwę.
+Tak. Narzędzia rezerw są dostępne w aplikacji webowej, w tym ręczna aktywacja dla uprawnionych kont Free. Wymagają odpowiednich uprawnień i osobnej autoryzacji Wargaming. Konta Premium i Tester udostępniają również tygodniowy plan automatyzacji.
 
 ### Czy mogę wypróbować WOT-CV przed rejestracją klanu?
 
@@ -644,7 +695,7 @@ Pomoc dotyczącą serwisu uzyskasz przez czat w aplikacji lub pod adresem [suppo
 
 WOT-CV to produkt full-stack łączący tworzenie aplikacji webowych, usługi Java, przetwarzanie danych i integracje przeglądarkowe. Interfejs użytkownika rozwijamy razem z logiką biznesową, integracjami i testami automatycznymi, które wspierają jego działanie.
 
-### Cztery uzupełniające się aplikacje
+### Aplikacje i narzędzia ekosystemu
 
 | Projekt                                                                                  | Główne technologie                                    | Zakres prac inżynierskich                                                                            |
 | ---------------------------------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -652,6 +703,9 @@ WOT-CV to produkt full-stack łączący tworzenie aplikacji webowych, usługi Ja
 | [Backend — wot-cv-be](https://github.com/WoT-CV/wot-cv-be)                               | **Java 25**, **Spring Boot 4**, MongoDB               | API aplikacji, reguły biznesowe, kontrola dostępu i integracje produktu.                             |
 | [Usługa danych — wot-cv-data-refresher](https://github.com/WoT-CV/wot-cv-data-refresher) | **Java 25**, **Spring Boot 4**, Spring Data MongoDB   | Przetwarzanie danych gry i aktualizowanie informacji wykorzystywanych przez produkt.                 |
 | [Rozszerzenie — wot-cv-extension](https://github.com/WoT-CV/wot-cv-extension)            | **TypeScript 6**, WebExtensions, Manifest V3, Vite 8  | Integracja z Chrome i Firefox, interakcje w przeglądarce i procesy współdzielone z aplikacją webową. |
+| [Mod do gry — wot-cv-in-game-extension](https://github.com/WoT-CV/wot-cv-in-game-extension) | Runtime Python 2.7, Gameface, narzędzia Python 3 | Panel rekrutacji w garażu, prywatne wiadomości i parowanie urządzenia z WOT-CV. |
+| [Diagnostyka — wot-cv-diagnostics](https://github.com/WoT-CV/wot-cv-diagnostics) | Python, Bash, Node.js | Narzędzia diagnostyczne, wersjonowane kontrakty, testy offline i sprawdzone raporty. |
+| [Analityka — rybbit-wotcv](https://github.com/WoT-CV/rybbit-wotcv) | TypeScript, Next.js, Fastify, PostgreSQL, ClickHouse, Redis | Fork Rybbit do analityki, nagrań sesji i korelacji żądań aplikacji z danymi obserwowalności. |
 
 ### Jak podchodzimy do tworzenia oprogramowania
 
