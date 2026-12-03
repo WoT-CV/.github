@@ -107,9 +107,9 @@ The **Players to Check** view brings together the information needed to assess a
 - links to the player's game profile;
 - actions to invite, reject, temporarily skip or block a candidate.
 
-Recruiters can review each player and record a decision. With the browser extension, eligible users can also process invitations through the Wargaming portal and see their outcomes in WOT-CV.
+Recruiters can review each player and record a decision. For an eligible candidate, you can open the Wargaming invitation page from Players to Check and send the invitation yourself, including on Free. The paired browser extension adds assisted invitations and reports their outcomes in WOT-CV.
 
-When the inactive-clan filter is enabled, the candidate pool can also include active players who still belong to an inactive clan. These candidates have an in-game contact action rather than a clan invitation while they remain members of their current clan. The view shows their current clan and the actions available for each player.
+When the inactive-clan filter is enabled, the candidate pool can also include active players who still belong to an inactive clan. With Premium, you can queue an in-game message for eligible candidates who still belong to an inactive clan. The view shows their current clan and the actions available for each player.
 
 Player data and clan membership change over time. Use the information shown in the application to support your recruitment decisions, and distinguish an invitation from a player actually joining the clan.
 
@@ -153,11 +153,11 @@ The **WOT-CV recruitment extension** helps recruiters send invitations through t
 
 Pair the extension with your WOT-CV account using the instructions on the **Extension** page. The popup shows the connection status and helps you identify when the account needs attention.
 
-Invitation assistance requires Premium access, a paired extension and the appropriate Wargaming account signed in through the browser. Results show whether an invitation succeeded or whether a portal restriction prevented it. The process operates within Wargaming's invitation limits.
+Invitation assistance requires Premium access, a compatible paired extension and the appropriate Wargaming account signed in through the browser. Results show whether an invitation succeeded or whether a portal restriction prevented it. The process operates within Wargaming's invitation limits.
 
 ### Shared recruitment-message variants
 
-Your clan can maintain **up to five recruitment-message variants** for its recruitment team. Authorized users can edit the shared set in WOT-CV or in the extension popup. The service selects a saved variant when preparing a message for a player.
+Your clan can maintain **up to five recruitment-message variants** for its recruitment team. Authorized users can edit the shared set in WOT-CV. Users with a paired extension can also edit it in the popup. For browser-assisted invitations and queued in-game messages, WoT-CV selects a saved variant and fills in the recipient and clan details before passing the finished text to the client.
 
 - Keep each final message within the **500-character limit**, including expanded parameters; the editor checks its length.
 - Insert `{nickname}`, `{clanTag}` and `{clanName}` to use the player's nickname and the current inviting clan's details.
@@ -173,7 +173,7 @@ A useful recruitment message introduces the clan, explains what it offers and ma
 
 The **WoT-CV Recruiter Mod** sends queued recruitment messages through the game's private chat while you are in the garage. Download it from the [Extension page](https://wot-cv.com/extension), then pair it with the same EU game account using a connection code generated in WOT-CV. Its in-game panel is in English.
 
-Before starting, save **five different valid message variants**. Add selected candidates to the message queue from **Players to Check**. With the relevant filter enabled, the queue can also include eligible active players from inactive clans. The browser extension continues to handle formal clan invitations.
+Before starting, save **five different valid message variants**. Add selected candidates to the message queue from **Players to Check**. With the relevant filter enabled, the queue can also include eligible active players from inactive clans. Formal clan invitations go through the Wargaming portal, where you can send them manually or use the paired browser extension.
 
 The mod provides **Start**, **Stop**, queue refresh and cancellation of pending messages. WOT-CV shows the message queue and attempt history; a locally submitted chat message is not confirmation that the player received it. Sending requires Premium access, the appropriate clan permissions and a valid pairing.
 
@@ -209,7 +209,8 @@ You can start with the core recruitment features and choose Premium when your cl
 | Basic recruitment filters                | Available                | Available                                                           |
 | Advanced vehicle and tank-group filters  | Not included             | Available                                                           |
 | Automated invitations with the extension | Not included             | Available after pairing                                             |
-| Shared recruitment-message variants      | Not included             | Available to authorized users                                       |
+| Manual invitations through Wargaming      | Available for eligible candidates | Available for eligible candidates                                |
+| Shared recruitment-message editor        | Available with editing permission | Available with editing permission                                |
 | In-game recruitment messages             | Not included             | Available after pairing the game mod and saving five different variants |
 | Manual clan reserve tools                | Available with permissions and Wargaming authorization | Available with the same requirements |
 | Clan reserve automation                  | Not included             | Weekly plan with the required permissions and Wargaming authorization |
@@ -283,7 +284,7 @@ Yes. WOT-CV supports WN8 and WNX as recruitment criteria, including overall and 
 
 ### Is WOT-CV free to use?
 
-A Free account provides core recruitment features with product limits and manual reserve tools for authorized users. Premium adds advanced options such as vehicle-group filters, extension-assisted invitations, shared message variants, in-game recruitment messages and reserve automation. The offer is available in the application.
+A Free account provides core recruitment features with product limits and manual reserve tools for authorized users. Eligible candidates can be invited manually through Wargaming. Premium adds advanced vehicle-group filters, extension-assisted invitations, in-game recruitment messages and reserve automation. The offer is available in the application.
 
 ### What does the WOT-CV recruitment bot do?
 
@@ -291,7 +292,7 @@ The browser extension assists with sending clan invitations through the Wargamin
 
 ### Do all recruiters have to write their own invitation message?
 
-No. Authorized users can maintain up to five shared clan recruitment-message variants. They can be edited from the web application or extension popup, with support for handling simultaneous changes.
+No. Authorized users can maintain up to five shared clan recruitment-message variants. The web editor supports concurrent edits, as does the popup for the paired extension.
 
 ### Can I manage clan reserves without the extension?
 
@@ -335,13 +336,13 @@ WOT-CV is a full-stack product that combines web development, Java services, dat
 
 | Project                                                                                 | Main technologies                                     | Engineering scope                                                                                   |
 | --------------------------------------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [Web application — wot-cv-fe](https://github.com/WoT-CV/wot-cv-fe)                      | **React 19**, **TypeScript 6**, Material UI 9, Vite 8 | Responsive interfaces, interactive data views and recruitment workflows.                            |
+| [Web application — wot-cv-fe](https://github.com/WoT-CV/wot-cv-fe)                      | **React 19**, **TypeScript 7**, Material UI 9, Vite 8 | Responsive interfaces, interactive data views and recruitment workflows.                            |
 | [Backend — wot-cv-be](https://github.com/WoT-CV/wot-cv-be)                              | **Java 25**, **Spring Boot 4**, MongoDB               | Application APIs, business rules, access control and product integrations.                          |
 | [Data service — wot-cv-data-refresher](https://github.com/WoT-CV/wot-cv-data-refresher) | **Java 25**, **Spring Boot 4**, Spring Data MongoDB   | Game-data processing and keeping the information used by the product up to date.                    |
-| [Browser extension — wot-cv-extension](https://github.com/WoT-CV/wot-cv-extension)      | **TypeScript 6**, WebExtensions, Manifest V3, Vite 8  | Chrome and Firefox integration, browser interactions and workflows shared with the web application. |
+| [Browser extension — wot-cv-extension](https://github.com/WoT-CV/wot-cv-extension)      | **TypeScript 7**, WebExtensions, Manifest V3, Vite 8  | Chrome and Firefox integration, browser interactions and workflows shared with the web application. |
 | [Game mod — wot-cv-in-game-extension](https://github.com/WoT-CV/wot-cv-in-game-extension) | Python 2.7 runtime, Gameface, Python 3 tools | A garage recruitment panel, private messages and device pairing with WOT-CV. |
 | [Diagnostics — wot-cv-diagnostics](https://github.com/WoT-CV/wot-cv-diagnostics) | Python, Bash, Node.js | Diagnostic tools, versioned contracts, offline checks and reviewed reports. |
-| [Analytics — rybbit-wotcv](https://github.com/WoT-CV/rybbit-wotcv) | TypeScript, Next.js, Fastify, PostgreSQL, ClickHouse, Redis | A Rybbit fork for analytics, session replay and correlating application requests with observability data. |
+| [Analytics — rybbit-nordan](https://github.com/WoT-CV/rybbit-nordan) | TypeScript, Next.js, Fastify, PostgreSQL, ClickHouse, Redis | A Rybbit fork for analytics, session replay and correlating application requests with observability data. |
 
 ### How we approach development
 
@@ -471,9 +472,9 @@ Widok **Gracze do sprawdzenia** zbiera informacje potrzebne do oceny potencjalne
 - odnośniki do profilu gracza;
 - działania umożliwiające zaproszenie, odrzucenie, czasowe pominięcie lub zablokowanie kandydata.
 
-Rekruter może przejrzeć profil i zapisać decyzję. Dzięki wtyczce uprawnione osoby mogą także obsługiwać zaproszenia przez portal Wargaming i sprawdzać ich wyniki w WOT-CV.
+Rekruter może przejrzeć profil i zapisać decyzję. Jeśli gracz kwalifikuje się do zaproszenia, z widoku Gracze do sprawdzenia można otworzyć formularz Wargaming i wysłać zaproszenie ręcznie, również na koncie Free. Sparowana wtyczka wspiera wysyłanie zaproszeń i przekazuje ich wyniki do WOT-CV.
 
-Po włączeniu filtra nieaktywnych klanów pula kandydatów może obejmować także aktywnych graczy, którzy nadal należą do nieaktywnego klanu. Dla tych kandydatów dostępny jest kontakt w grze zamiast zaproszenia do klanu, dopóki pozostają członkami obecnego klanu. Widok pokazuje ich bieżący klan i działania dostępne dla danego gracza.
+Po włączeniu filtra nieaktywnych klanów pula kandydatów może obejmować także aktywnych graczy, którzy nadal należą do nieaktywnego klanu. Na koncie Premium do kwalifikujących się kandydatów, którzy nadal należą do nieaktywnego klanu, można zakolejkować wiadomość w grze. Widok pokazuje ich bieżący klan i działania dostępne dla danego gracza.
 
 Statystyki i przynależność klanowa graczy zmieniają się wraz z ich aktywnością. Informacje widoczne w aplikacji pomagają w podjęciu decyzji; samo wysłanie zaproszenia jest osobnym zdarzeniem od dołączenia gracza do klanu.
 
@@ -517,11 +518,11 @@ Automatyczne zapraszanie pomija zablokowanych kandydatów, również tych wyświ
 
 Sparuj rozszerzenie z kontem WOT-CV według instrukcji na stronie **Wtyczka**. Popup pokazuje stan połączenia i pomaga rozpoznać sytuacje wymagające uwagi użytkownika.
 
-Obsługa zaproszeń wymaga Premium, sparowanej wtyczki i zalogowania w przeglądarce na właściwe konto Wargaming. Wyniki informują, czy zaproszenie zostało wysłane, czy przeszkodziło w tym ograniczenie portalu. Proces respektuje limity zaproszeń Wargaming.
+Wysyłanie zaproszeń za pomocą wtyczki wymaga Premium, zgodnej wersji sparowanego rozszerzenia i zalogowania w przeglądarce na właściwe konto Wargaming. Wyniki informują, czy zaproszenie zostało wysłane, czy przeszkodziło w tym ograniczenie portalu. Proces respektuje limity zaproszeń Wargaming.
 
 ### Wspólne warianty wiadomości rekrutacyjnych
 
-Klan może utrzymywać **do pięciu wariantów wiadomości rekrutacyjnych** dla całego zespołu. Uprawnione osoby mogą edytować wspólny zestaw w WOT-CV lub w popupie rozszerzenia. Serwis losuje zapisany wariant podczas przygotowania wiadomości dla gracza.
+Klan może utrzymywać **do pięciu wariantów wiadomości rekrutacyjnych** dla całego zespołu. Uprawnione osoby mogą edytować wspólny zestaw w WOT-CV, a po sparowaniu rozszerzenia także w jego popupie. W zaproszeniach wysyłanych przez wtyczkę i wiadomościach z kolejki moda WoT-CV wybiera zapisany wariant i podstawia dane odbiorcy oraz klanu, zanim przekaże klientowi gotową treść.
 
 - Gotowa wiadomość musi mieścić się w limicie **500 znaków**, także po rozwinięciu parametrów; edytor sprawdza jej długość.
 - Wstaw `{nickname}`, `{clanTag}` i `{clanName}`, aby użyć nicku gracza oraz bieżącego TAG-u i nazwy zapraszającego klanu.
@@ -537,7 +538,7 @@ Przydatna wiadomość rekrutacyjna przedstawia klan, opisuje jego ofertę i wska
 
 **WoT-CV Recruiter Mod** wysyła wiadomości z kolejki przez prywatny czat gry podczas pobytu w garażu. Pobierz go ze [strony Wtyczka](https://wot-cv.com/extension), a następnie sparuj z tym samym kontem gry EU za pomocą kodu połączenia wygenerowanego w WOT-CV. Panel moda jest w języku angielskim.
 
-Przed uruchomieniem zapisz **pięć różnych, poprawnych wariantów wiadomości**. Wybranych kandydatów dodawaj do kolejki z widoku **Gracze do sprawdzenia**. Po włączeniu odpowiedniego filtra kolejka może obejmować również kwalifikujących się aktywnych graczy z nieaktywnych klanów. Formalne zaproszenia do klanu nadal obsługuje rozszerzenie przeglądarkowe.
+Przed uruchomieniem zapisz **pięć różnych, poprawnych wariantów wiadomości**. Wybranych kandydatów dodawaj do kolejki z widoku **Gracze do sprawdzenia**. Po włączeniu odpowiedniego filtra kolejka może obejmować również kwalifikujących się aktywnych graczy z nieaktywnych klanów. Formalne zaproszenia wysyła się ręcznie w portalu Wargaming lub z pomocą sparowanej wtyczki.
 
 Mod udostępnia **Start**, **Stop**, odświeżanie kolejki i anulowanie oczekujących wiadomości. WOT-CV pokazuje kolejkę i historię prób; lokalne wysłanie tekstu na czacie nie potwierdza dostarczenia go graczowi. Wysyłka wymaga dostępu Premium, odpowiednich uprawnień klanowych i ważnego sparowania.
 
@@ -573,7 +574,8 @@ Możesz zacząć od podstawowych funkcji rekrutacji, a następnie wybrać Premiu
 | Podstawowe filtry rekrutacyjne              | Dostępne                    | Dostępne                                                    |
 | Zaawansowane filtry pojazdów i grup czołgów | Niedostępne                 | Dostępne                                                    |
 | Automatyczne zaproszenia z wtyczką          | Niedostępne                 | Dostępne po sparowaniu                                      |
-| Wspólne warianty wiadomości rekrutacyjnych | Niedostępne                 | Dostępne uprawnionym użytkownikom                           |
+| Ręczne zaproszenia przez Wargaming        | Dostępne dla kwalifikujących się kandydatów | Dostępne dla kwalifikujących się kandydatów |
+| Edytor wspólnych wiadomości rekrutacyjnych | Dostępny z uprawnieniem do edycji | Dostępny z uprawnieniem do edycji                           |
 | Wiadomości rekrutacyjne w grze             | Niedostępne                 | Dostępne po sparowaniu moda i zapisaniu pięciu różnych wariantów |
 | Ręczna obsługa rezerw klanowych            | Dostępna z uprawnieniami i autoryzacją Wargaming | Dostępna na tych samych zasadach |
 | Automatyzacja rezerw klanowych             | Niedostępna                 | Tygodniowy plan z wymaganymi uprawnieniami i autoryzacją Wargaming |
@@ -647,7 +649,7 @@ Tak. WOT-CV obsługuje kryteria WN8 i WNX, obejmujące wyniki ogólne oraz ostat
 
 ### Czy WOT-CV jest darmowe?
 
-Konto Free udostępnia podstawowe funkcje rekrutacji z limitami produktu oraz ręczną obsługę rezerw dla uprawnionych osób. Premium dodaje zaawansowane opcje, takie jak filtry grup pojazdów, zaproszenia ze wsparciem wtyczki, wspólne warianty wiadomości, wiadomości rekrutacyjne w grze i automatyzację rezerw. Oferta jest dostępna w aplikacji.
+Konto Free udostępnia podstawowe funkcje rekrutacji z limitami produktu oraz ręczną obsługę rezerw dla uprawnionych osób. Kwalifikujących się kandydatów można zapraszać ręcznie przez portal Wargaming. Premium dodaje zaawansowane filtry grup pojazdów, zaproszenia ze wsparciem wtyczki, wiadomości rekrutacyjne w grze i automatyzację rezerw. Oferta jest dostępna w aplikacji.
 
 ### Co robi bot rekrutacyjny WOT-CV?
 
@@ -655,7 +657,7 @@ Rozszerzenie przeglądarkowe pomaga wysyłać zaproszenia do klanu przez portal 
 
 ### Czy każdy rekruter musi pisać własną wiadomość zaproszenia?
 
-Nie. Uprawnione osoby mogą utrzymywać do pięciu wspólnych wariantów wiadomości rekrutacyjnych klanu. Teksty można edytować w aplikacji lub popupie wtyczki, z obsługą równoczesnych zmian.
+Nie. Uprawnione osoby mogą utrzymywać do pięciu wspólnych wariantów wiadomości rekrutacyjnych klanu. Edytor w aplikacji i popup sparowanej wtyczki obsługują równoczesne zmiany.
 
 ### Czy można obsługiwać rezerwy klanowe bez wtyczki?
 
@@ -699,13 +701,13 @@ WOT-CV to produkt full-stack łączący tworzenie aplikacji webowych, usługi Ja
 
 | Projekt                                                                                  | Główne technologie                                    | Zakres prac inżynierskich                                                                            |
 | ---------------------------------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| [Aplikacja webowa — wot-cv-fe](https://github.com/WoT-CV/wot-cv-fe)                      | **React 19**, **TypeScript 6**, Material UI 9, Vite 8 | Responsywne interfejsy, interaktywne widoki danych i procesy rekrutacyjne.                           |
+| [Aplikacja webowa — wot-cv-fe](https://github.com/WoT-CV/wot-cv-fe)                      | **React 19**, **TypeScript 7**, Material UI 9, Vite 8 | Responsywne interfejsy, interaktywne widoki danych i procesy rekrutacyjne.                           |
 | [Backend — wot-cv-be](https://github.com/WoT-CV/wot-cv-be)                               | **Java 25**, **Spring Boot 4**, MongoDB               | API aplikacji, reguły biznesowe, kontrola dostępu i integracje produktu.                             |
 | [Usługa danych — wot-cv-data-refresher](https://github.com/WoT-CV/wot-cv-data-refresher) | **Java 25**, **Spring Boot 4**, Spring Data MongoDB   | Przetwarzanie danych gry i aktualizowanie informacji wykorzystywanych przez produkt.                 |
-| [Rozszerzenie — wot-cv-extension](https://github.com/WoT-CV/wot-cv-extension)            | **TypeScript 6**, WebExtensions, Manifest V3, Vite 8  | Integracja z Chrome i Firefox, interakcje w przeglądarce i procesy współdzielone z aplikacją webową. |
+| [Rozszerzenie — wot-cv-extension](https://github.com/WoT-CV/wot-cv-extension)            | **TypeScript 7**, WebExtensions, Manifest V3, Vite 8  | Integracja z Chrome i Firefox, interakcje w przeglądarce i procesy współdzielone z aplikacją webową. |
 | [Mod do gry — wot-cv-in-game-extension](https://github.com/WoT-CV/wot-cv-in-game-extension) | Runtime Python 2.7, Gameface, narzędzia Python 3 | Panel rekrutacji w garażu, prywatne wiadomości i parowanie urządzenia z WOT-CV. |
 | [Diagnostyka — wot-cv-diagnostics](https://github.com/WoT-CV/wot-cv-diagnostics) | Python, Bash, Node.js | Narzędzia diagnostyczne, wersjonowane kontrakty, testy offline i sprawdzone raporty. |
-| [Analityka — rybbit-wotcv](https://github.com/WoT-CV/rybbit-wotcv) | TypeScript, Next.js, Fastify, PostgreSQL, ClickHouse, Redis | Fork Rybbit do analityki, nagrań sesji i korelacji żądań aplikacji z danymi obserwowalności. |
+| [Analityka — rybbit-nordan](https://github.com/WoT-CV/rybbit-nordan) | TypeScript, Next.js, Fastify, PostgreSQL, ClickHouse, Redis | Fork Rybbit do analityki, nagrań sesji i korelacji żądań aplikacji z danymi obserwowalności. |
 
 ### Jak podchodzimy do tworzenia oprogramowania
 
